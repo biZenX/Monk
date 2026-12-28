@@ -1,0 +1,15 @@
+/* language switcher: <details> so it works without script; script only closes it on outside click */
+.langsw{position:absolute;z-index:7;top:20px;inset-inline-start:var(--gutter)}
+.cp .langsw{position:relative;top:auto;inset:auto;flex:0 0 auto}
+.langbtn{list-style:none;cursor:pointer;height:44px;display:flex;align-items:center;gap:7px;padding:0 4px;color:var(--ink);user-select:none}
+.langbtn::-webkit-details-marker{display:none}
+.langbtn::marker{content:''}
+html[lang^=ar] .langbtn{font-family:var(--font-latin,'Google Sans Flex',sans-serif);font-weight:500;letter-spacing:.02em}
+.langcaret{opacity:.6;transition:transform .25s}
+.langsw[open] .langcaret{transform:rotate(180deg)}
+.langmenu{position:absolute;top:calc(100% + 4px);inset-inline-start:0;min-width:170px;max-height:70vh;overflow:auto;margin:0;padding:6px;list-style:none;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 14px 40px rgb(0 0 0 / .18)}
+.langmenu a{display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:11px;font-size:15px}
+.langmenu a:hover,.langmenu a:focus-visible{background:var(--bg)}
+.langmenu a[aria-current]{background:var(--accent);color:var(--on-accent)}
+.cp .langmenu{inset-inline-start:auto;inset-inline-end:0}
+.langmenu li{font-size:15px;letter-spacing:normal;font-weight:400;line-height:1.2;white-space:nowrap}

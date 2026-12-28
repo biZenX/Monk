@@ -1,0 +1,165 @@
+/* Arabic typography layer. Loaded only by ar/index.html, after style.css.
+
+   One face per role, all supplied by Abdulrhman (sources and licences in FONTS.txt):
+     manifesto sentence   SA Hazm            elegant high-contrast naskh, variable
+     the name             Tajarib Taweel Medium (v8); Taweel Regular is a one-line switch, see below
+     service lines        KO Ghorab          poster-grade geometric display
+     card titles          Qahwa Arabic       bold slanted geometric
+     card body            Tajarib            clean UI face
+     section labels       Tajarib            small, inside the coloured box
+     section numbers      Qahwa Arabic       bold digits
+     contact heading      OY Mandisa         elegant serif close
+     status / meta        Tajarib            small scale
+     Latin bits           Google Sans Flex   GitForge, GitHub, e-mail, marquee
+
+   No letter-spacing anywhere on Arabic. */
+
+@font-face{font-family:'Qahwa';src:url(../fonts/qahwa.otf) format('opentype');font-weight:400;font-display:swap}
+@font-face{font-family:'Tajarib Taweel Medium';src:url(../fonts/tajarib-taweel-medium.otf) format('opentype');font-weight:400;font-display:swap}
+@font-face{font-family:'Tajarib Taweel Regular';src:url(../fonts/tajarib-taweel-regular.otf) format('opentype');font-weight:400;font-display:swap}
+@font-face{font-family:'Narjess';src:url(../fonts/narjess.ttf) format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:'SA Hazm';src:url(../fonts/sa-hazm.ttf) format('truetype');font-weight:200 900;font-display:swap}
+@font-face{font-family:'KO Ghorab';src:url(../fonts/ko-ghorab.otf) format('opentype');font-weight:400;font-display:swap}
+@font-face{font-family:'Tajarib';src:url(../fonts/tajarib-regular.otf) format('opentype');font-weight:400;font-display:swap}
+@font-face{font-family:'OY Mandisa';src:url(../fonts/oy-mandisa.ttf) format('truetype');font-weight:400;font-display:swap}
+/* v74 trial: the three faces Abdulrhman picked (Telegram 261695202) */
+@font-face{font-family:'Tajarib Taweel Black';src:url(../fonts/tajarib-taweel-black.otf) format('opentype');font-weight:900;font-display:swap}
+@font-face{font-family:'Palestine';src:url(../fonts/palestine.otf) format('opentype');font-weight:400;font-display:swap}
+@font-face{font-family:'Ohoud';src:url(../fonts/ohoud.ttf) format('truetype');font-weight:400;font-display:swap}
+
+:root{
+  /* v74 trial mapping: display roles -> Tajarib Taweel Black 900,
+     service lines and card titles -> Palestine,
+     body, labels, numbers and meta -> Ohoud.
+     Every role keeps Tajarib next in the stack so a missing glyph falls back
+     to a real Arabic letter instead of a box. */
+  --font-hero:'Tajarib Taweel Black','Tajarib','SA Hazm',sans-serif;
+  --font-name:'Tajarib Taweel Black','Tajarib',sans-serif;
+  --font-svc:'Palestine','Tajarib',sans-serif;
+  --font-card:'Palestine','Tajarib',sans-serif;
+  --font-body:'Ohoud','Tajarib',sans-serif;
+  --font-label:'Ohoud','Tajarib',sans-serif;
+  --font-kufic:'Ohoud','Tajarib',sans-serif;
+  --font-talk:'Tajarib Taweel Black','Tajarib',serif;
+  --font-meta:'Ohoud','Tajarib',sans-serif;
+  --font-latin:'Google Sans Flex','Readex Pro',system-ui,sans-serif;
+  /* highlight blocks, borrowed from the reference carousels */
+  --hl-o:light-dark(#BE451E,#E4673B);
+  --hl-o-ink:light-dark(#FFF6EE,#14101A);
+  --hl-g:light-dark(#1E4A33,#2E6B4F);
+  --hl-g-ink:light-dark(#F2EFE6,#E9F2E7);
+}
+
+html[lang=ar] body{font-family:var(--font-body);text-rendering:optimizeLegibility;font-kerning:normal}
+html[lang=ar] *{letter-spacing:0!important}
+/* single-weight faces must not be faux-bolded */
+h1,.name,li,.card h2,.talk,.label-box,.label-num,.status,footer,.nav-a,.pill{font-synthesis-weight:none}
+.lat,bdi[dir=ltr],[lang=en]{font-family:var(--font-latin)}
+.mono{font-family:var(--font-meta);font-size:14px;font-weight:400}
+
+/* ---- manifesto: SA Hazm, the name in Tajarib Taweel Medium (v8) ---- */
+h1{font-family:var(--font-hero);font-size:clamp(26px,min(3.9vw,6.4svh),54px);line-height:1.75;font-weight:900;text-wrap:balance}
+.name{font-family:var(--font-name);font-weight:900;font-size:1.06em;line-height:1.2;padding-inline:.05em .05em;padding-bottom:.5em;vertical-align:baseline;letter-spacing:0;word-spacing:.12em}
+.w{padding-inline:.04em}
+.wave{bottom:-.02em;height:.2em;z-index:0;opacity:.95}
+/* v9: the name is KO Ghorab. Other faces, one attribute on <html>:
+   data-name="narjess" -> Narjess (calligraphic, high contrast)
+   data-name="qahwa"   -> Qahwa Arabic (bold slanted)
+   data-name="taweel"  -> Tajarib Taweel Medium (the v8 name face) */
+html[data-name=narjess] .name{font-family:'Narjess','SA Hazm',sans-serif}
+html[data-name=qahwa] .name{font-family:'Qahwa','SA Hazm',sans-serif}
+html[data-name=taweel] .name{font-family:'Tajarib Taweel Medium','SA Hazm',sans-serif}
+/* the one boxed word in the manifesto */
+.character{background:var(--hl-g);color:var(--hl-g-ink);border-radius:.14em;padding:.04em .3em .06em}
+.character .marker{display:none}
+.gh{font-family:var(--font-latin);font-weight:600;line-height:1.2;padding:.02em .3em;vertical-align:.04em}
+.note{width:.55em;height:.55em}
+
+/* marquee: Latin tech names, runs the other way in RTL */
+.marq{font-family:var(--font-latin);font-weight:600}
+@keyframes marq-r{from{translate:-50% 0}to{translate:0 0}}
+.marq-track{animation-name:marq-r}
+
+/* ---- section labels: small Tajarib word in the box, pixel-kufic number ---- */
+.label{display:flex;align-items:center;gap:14px;width:100%;margin-bottom:clamp(20px,2.6vw,34px);font-family:var(--font-label)}
+.label-box{display:inline-block;padding:7px 13px 8px;border-radius:5px;background:var(--hl-o);color:var(--hl-o-ink);font-size:13.5px;font-weight:400;line-height:1}
+.label-rule{flex:1;height:1px;background:var(--line)}
+.label-num{font-family:var(--font-kufic);font-size:15px;font-weight:400;color:var(--muted)}
+#work .label{grid-column:1/-1;margin-bottom:0}
+#contact .label{align-self:stretch}
+
+/* ---- service lines: KO Ghorab ---- */
+ul{gap:2px}
+li{font-family:var(--font-svc);font-size:clamp(32px,5.9vw,88px);line-height:1.62;font-weight:400}
+/* v74 trial: Palestine's ascenders and the long tails below need more air than KO Ghorab did */
+html[lang=ar] li{line-height:1.92}
+li bdi{font-family:var(--font-latin);font-weight:500}
+@media (width<=540px){li{font-size:clamp(27px,8.6vw,40px);line-height:1.7;white-space:pre}
+  html[lang=ar] li{line-height:2}}
+
+/* ---- cards: Qahwa titles, Tajarib body ---- */
+.card{gap:48px}
+.card h2{font-family:var(--font-card);font-size:clamp(40px,4.2vw,58px);line-height:1.55;font-weight:400}
+.featured h2{font-size:clamp(46px,6vw,84px);line-height:1.5}
+.card p{font-family:var(--font-body);font-size:17px;line-height:1.95;font-weight:400}
+.card p bdi{font-family:var(--font-latin);font-weight:500}
+.featured p{font-size:clamp(17px,1.5vw,20px)}
+.featured .text,.text{max-width:34em}
+.status{font-family:var(--font-meta);font-size:13.5px;line-height:1.4;font-weight:400}
+.featured .status{font-size:14px;padding:7px 14px}
+[dir=rtl] .arrow svg,[dir=rtl] .pill svg,[dir=rtl] .go svg{transform:scaleX(-1)}
+.card h2[lang=en]{font-family:var(--font-latin);font-weight:600;line-height:1}
+@media (width<=540px){.card{min-height:300px;padding:24px}.featured .card-symbol{width:120px}}
+
+/* ---- contact heading: OY Mandisa, closing word boxed ---- */
+.talk{font-family:var(--font-talk);font-size:clamp(3.4rem,10.8vw,9rem);line-height:1.5;font-weight:900}
+.ch{display:inline-block}
+.hl{display:inline-block;padding:.02em .2em .08em;border-radius:.1em;box-decoration-break:clone}
+.hl-o{background:var(--hl-o);color:var(--hl-o-ink)}
+.hl-g{background:var(--hl-g);color:var(--hl-g-ink)}
+.email{font-family:var(--font-latin);font-size:clamp(22px,3.6vw,48px)}
+.pill{font-family:var(--font-meta);font-size:16px;font-weight:400}
+footer{font-family:var(--font-meta);font-size:13.5px}
+.nav-a{font-family:var(--font-meta)}
+.lang{font-family:var(--font-latin);font-weight:500;letter-spacing:.02em}
+
+/* touch screens have no hover: keep the symbol slot small and at the top so it never sits on the text */
+@media (hover:none),(width<=700px){
+  .card{min-height:360px}
+  .featured{min-height:430px}
+  .card{padding-top:52px}
+  .card-symbol,.featured .card-symbol{width:86px;top:14px;inset-inline-end:18px;translate:none}
+  .card-symbol{opacity:.85;transform:none}
+  .talk{line-height:1.55}
+}
+
+/* ---- v10: hierarchy and whitespace pass ---- */
+/* one reading width for card copy, so lines stay short and calm */
+.card p{max-width:30em;text-wrap:pretty}
+.featured .text{max-width:36em}
+/* clearer gap between title and description */
+.card .text{gap:16px}
+/* section label: slightly larger so it reads as the entry point of each block */
+.label-box{font-size:14.5px}
+@media (width<=540px){.card p{font-size:16px;line-height:1.9}}
+/* v10: on touch screens the symbol sits top-left; keep the copy clear of it */
+@media (hover:none),(width<=700px){
+  .card{padding-top:116px}
+  .featured{padding-top:52px}
+}
+
+/* ---- v74 trial: collateral fixes so the three faces hold together ----
+   1. the 900 display face has deeper ink than SA Hazm had, so the manifesto
+      needs more leading before the wave under the name clears the next line.
+   2. the coloured highlight boxes are sized from the advance width; the 900
+      tails reach past it, so the padding grows to hold the word again.
+   3. Ohoud is tighter than Tajarib at small sizes: word-spacing opens the
+      words and the small line-heights give the punctuation room. No size
+      change, no face change. */
+html[lang=ar] h1{line-height:2}
+.hl{padding:.12em .34em .26em}
+html[lang=ar] body{word-spacing:.07em}
+.card p{line-height:2.05}
+.status{line-height:1.55}
+footer{line-height:1.7}
+@media (width<=540px){.card p{line-height:2}}

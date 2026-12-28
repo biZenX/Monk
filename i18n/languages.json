@@ -1,0 +1,22 @@
+{
+ "languages": [
+  {
+   "code": "en",
+   "folder": "",
+   "htmlLang": "en",
+   "dir": "ltr",
+   "name": "English",
+   "tpl": "ltr",
+   "status": "human-reviewed"
+  },
+  {
+   "code": "ar",
+   "folder": "ar",
+   "htmlLang": "ar",
+   "dir": "rtl",
+   "name": "عربي",
+   "tpl": "rtl",
+   "status": "awaiting-owner-review"
+  }
+ ]
+}

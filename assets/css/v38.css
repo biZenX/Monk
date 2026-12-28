@@ -1,0 +1,34 @@
+/* v38: the "have an idea or a question?" bar. It sits above the follow card and
+   sends people to the character's chat page. Own block, nothing else touched. */
+.ask{max-width:1200px;margin:0 auto;padding:clamp(10px,1.8vw,18px) var(--gutter) clamp(22px,3.2vw,32px)}
+.ask-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--ink);color:var(--bg);
+  border-radius:999px;padding-block:9px;padding-inline:20px 9px;box-shadow:0 18px 44px rgb(28 26 36 / .16)}
+.ask-dot{width:9px;height:9px;border-radius:50%;background:var(--accent);flex:none}
+.ask-q{margin:0;font-family:var(--font-meta);font-size:clamp(14px,1.55vw,16.5px);line-height:1.4;color:inherit}
+.ask-btn{display:inline-flex;align-items:center;gap:8px;margin-inline-start:auto;background:var(--accent);color:var(--on-accent);
+  border-radius:999px;padding:11px 18px;font-family:var(--font-meta);font-size:clamp(13.5px,1.4vw,15px);font-weight:600;
+  white-space:nowrap;transition:transform .45s var(--spring),box-shadow .3s}
+.ask-btn:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgb(28 26 36 / .22)}
+.ask-btn svg{flex:none}
+@media (max-width:560px){
+  .ask-bar{border-radius:26px;padding:14px 14px 12px;gap:10px}
+  .ask-q{flex:1 1 auto}
+  .ask-btn{flex:1 1 100%;justify-content:center;padding:12px 16px}
+}
+
+/* v39: the butterfly from the chat page, flying beside the head above the follow card */
+.pk-bfly{position:absolute;z-index:2;top:-30px;inset-inline-start:calc(58% + 96px);width:38px;overflow:visible;pointer-events:none;
+  animation:pk-bfly 7.5s ease-in-out infinite}
+.pk-bfly .bw{fill:var(--accent);stroke:#224939;stroke-width:2;stroke-linejoin:round}
+.pk-bfly .bbody,.pk-bfly .bant{fill:none;stroke:#224939;stroke-width:2.4;stroke-linecap:round}
+.pk-bfly .bhead{fill:#224939}
+.pk-bfly .beye{fill:var(--accent)}
+[data-theme=dark] .pk-bfly .bw{stroke:#8ADAAE}
+[data-theme=dark] .pk-bfly .bbody,[data-theme=dark] .pk-bfly .bant{stroke:#8ADAAE}
+[data-theme=dark] .pk-bfly .bhead{fill:#8ADAAE}
+[data-theme=dark] .pk-bfly .beye{fill:#121117}
+.pk-bfly .bfl,.pk-bfly .bfr{transform-origin:24px 20px;animation:pk-flap .28s ease-in-out infinite alternate}
+@keyframes pk-flap{from{transform:scaleX(1)}to{transform:scaleX(.66)}}
+@keyframes pk-bfly{0%,100%{transform:translate(0,0) rotate(-7deg)}25%{transform:translate(-5px,-6px) rotate(5deg)}50%{transform:translate(3px,-11px) rotate(-4deg)}75%{transform:translate(6px,-4px) rotate(6deg)}}
+@media (prefers-reduced-motion:reduce){.pk-bfly,.pk-bfly .bfl,.pk-bfly .bfr{animation:none}}
+@media (max-width:520px){.pk-bfly{inset-inline-start:calc(58% + 66px);width:32px}}

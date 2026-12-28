@@ -1,0 +1,43 @@
+/* v17: the user's own outline character (traced to SVG). One glowing stroke on dark, dark green ink on light.
+   Two inline variants per pose (.kd dark, .kl light). transform/opacity animation only. */
+.kd path{fill:#8ADAAE}
+.kl path{fill:#224939}
+.hang svg.kd,.pk svg.kd{display:none}.hang svg.kl,.pk svg.kl{display:block}
+[data-theme="dark"] .hang svg.kd,[data-theme="dark"] .pk svg.kd{display:block}
+[data-theme="dark"] .hang svg.kl,[data-theme="dark"] .pk svg.kl{display:none}
+[data-theme="dark"] .hang svg{filter:drop-shadow(0 0 4px rgba(138,218,174,.38))}
+[data-theme="dark"] .pk svg{filter:drop-shadow(0 0 3px rgba(138,218,174,.32))}
+
+/* hanging character + bubble beside it, under a frame */
+.dangle .hang{width:124px;margin-top:54px}
+.dangle .hang svg{height:auto;margin-inline:auto;translate:calc((.5 - var(--hx,.5)) * 100%) 0;transform-origin:50% 0}
+.dangle .string{inset-inline-start:calc(clamp(26px,6vw,70px) + 62px)}
+.dangle{min-height:250px}
+.bubble2{margin-top:84px}
+@keyframes k-nod{from{rotate:-1.6deg}to{rotate:1.6deg}}
+.dangle .hang.talk svg{animation:k-nod .3s ease-in-out infinite alternate}
+
+/* heads: peeking over an edge, ground line included */
+.pk svg{overflow:visible}
+.pk.top{top:-64px;width:104px}
+.pk-row .pk,.pk-row .pk.big{width:clamp(50px,14.5%,118px)}
+.follow-wrap .leaves,.follow-panel .leaves{display:none}
+.follow-panel.in .pk-row .pk,.follow-panel.in .pk-row .pk.big{translate:0 0}
+.pk-row .pk svg{animation:none}
+@keyframes k-bob{0%,100%{translate:0 0}50%{translate:0 -4px}}
+
+@media (max-width:640px){
+  .dangle .hang{width:100px}
+  .dangle .string{inset-inline-start:calc(clamp(26px,6vw,70px) + 50px)}
+  .bubble2{max-width:calc(100vw - 200px);margin-top:76px}
+  .pk.top{inset-inline-start:48%;width:84px;top:-51px}
+}
+@media (prefers-reduced-motion:reduce){
+  .hang *,.pk *{animation:none!important}
+}
+
+/* characters on the green follow card: always dark ink (light variant), both themes */
+.follow-wrap .pk-row svg.kd{display:none!important}
+.follow-wrap .pk-row svg.kl{display:block!important}
+.follow-wrap .pk-row .kl path{fill:#1E4A33}
+[data-theme="dark"] .follow-wrap .pk svg{filter:none}

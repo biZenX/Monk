@@ -1,0 +1,30 @@
+/* v19: English page gets the same layer as the Arabic page (labels, characters, bubbles, follow card, nav, ticker).
+   Latin faces only; the Arabic fonts are not loaded here. */
+:root{
+  --font-hero:var(--font-disp);--font-name:var(--font-disp);--font-svc:var(--font-disp);--font-card:var(--font-disp);
+  --font-body:var(--font-disp);--font-label:var(--font-mono);--font-kufic:var(--font-mono);--font-talk:var(--font-disp);
+  --font-meta:var(--font-mono);--font-latin:var(--font-disp);
+  --hl-o:light-dark(#BE451E,#E4673B);--hl-o-ink:light-dark(#FFF6EE,#14101A);
+  --hl-g:light-dark(#1E4A33,#2E6B4F);--hl-g-ink:light-dark(#F2EFE6,#E9F2E7);
+}
+.label{display:flex;align-items:center;gap:14px;width:100%;margin-bottom:clamp(20px,2.6vw,34px);font-family:var(--font-label)}
+.label-box{display:inline-block;padding:7px 13px 8px;border-radius:5px;background:var(--hl-o);color:var(--hl-o-ink);font-size:12.5px;font-weight:500;line-height:1;letter-spacing:.06em;text-transform:uppercase}
+.label-rule{flex:1;height:1px;background:var(--line)}
+.label-num{font-family:var(--font-kufic);font-size:13px;color:var(--muted);letter-spacing:.08em}
+#work .label{grid-column:1/-1;margin-bottom:0}
+#contact .label{align-self:stretch}
+.hl{display:inline-block;padding:.02em .2em .08em;border-radius:.1em}
+.hl-g{background:var(--hl-g);color:var(--hl-g-ink)}
+.bubble2 .say,.follow-panel .sub,.locked p{font-family:var(--font-disp)}
+.bubble2 .say{font-size:16px;line-height:1.5}
+.follow-panel h2{font-weight:700;letter-spacing:-.03em;line-height:1.05}
+.follow-panel .sub{line-height:1.5}
+.locked h2{font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.pill{font-family:var(--font-disp)}
+.follow-panel .mini-links .pill{font-family:var(--font-disp)}
+.ticker .run{font-family:var(--font-mono);letter-spacing:.06em;text-transform:uppercase}
+#secnav{letter-spacing:.04em}
+/* ticker and marquee run left to right here */
+@keyframes tk{from{translate:0 0}to{translate:-50% 0}}
+.dangle .string{inset-inline-start:calc(var(--pad) + var(--half))}
+.card p{max-width:30em}

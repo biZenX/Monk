@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(()=>{let t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;document.documentElement.classList.add('js')})();</script>
+<title>Talk to Bura'i</title>
+<meta name="description" content="Bura'i asks a few questions, then hands you a message you send yourself.">
+<meta property="og:title" content="Talk to Bura'i · Abdulrhman Kareem">
+<meta property="og:description" content="A few questions, then a message you send yourself.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="assets/img/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<meta name="theme-color" content="#1C1A24">
+
+
+
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/contact.css">
+<link rel="stylesheet" href="assets/css/fonts.css"><link rel="stylesheet" href="assets/css/langsw.css"><link rel="alternate" hreflang="en" href="contact.html"><link rel="alternate" hreflang="ar" href="ar/contact.html"><link rel="alternate" hreflang="x-default" href="contact.html"></head>
+<body class="cp" data-char="assets/img/character/">
+
+<header class="cp-bar">
+<a class="cp-home" href="index.html">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 12H4M9 6l-6 6 6 6"/></svg>
+Home
+</a>
+<button id="theme" type="button" role="switch" aria-checked="false" aria-label="Dark mode"><span class="thumb"><svg class="sun" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 3v1.5M12 19.5V21M3 12h1.5M19.5 12H21M5.6 5.6l1.1 1.1M17.3 17.3l1.1 1.1M5.6 18.4l1.1-1.1M17.3 6.7l1.1-1.1"/></svg><svg class="moon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg></span></button>
+<details class="langsw"><summary class="langbtn mono" aria-label="Language / اللغة"><span>English</span><svg class="langcaret" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 4 4 4 4-4"/></svg></summary><ul class="langmenu" role="list"><li><a href="contact.html" hreflang="en" lang="en" dir="ltr" data-lang="en" aria-current="true">English</a></li><li><a href="ar/contact.html" hreflang="ar" lang="ar" dir="rtl" data-lang="ar">عربي</a></li></ul></details>
+</header>
+
+<main class="cp-wrap">
+<div class="cp-grid">
+
+<div class="cp-intro">
+<h1>Talk to Bura'i</h1>
+<p class="cp-lede">A project, a collaboration, or a question? Bura'i asks a few questions, then hands you a message you send yourself.</p>
+</div>
+
+<div class="cp-stage">
+<div class="cp-log" id="log" role="log" aria-live="polite" aria-label="Conversation"></div>
+<div class="cp-panelwrap">
+<div class="cp-mascot" id="mascotwrap" aria-hidden="true">
+<img id="mascot" data-wa="https://wa.me/@_c3z" data-mail="abdelrhmanbit@proton.me" src="assets/img/character/sit-light.svg" alt="">
+<span class="zzz">z</span><svg class="cp-bfly" viewBox="0 0 48 40" aria-hidden="true"><g class="bfl"><path class="bw" d="M23.5 19C18 9.5 8.5 4.5 6 8.2c-2.2 3.5 1.6 11.6 8.6 13.6-4.8 2-7.6 5.9-5.6 8.8 2 2.9 8.6 1.9 13.5-3"/></g><g class="bfr"><path class="bw" d="M24.5 19C30 9.5 39.5 4.5 42 8.2c2.2 3.5-1.6 11.6-8.6 13.6 4.8 2 7.6 5.9 5.6 8.8-2 2.9-8.6 1.9-13.5-3"/></g><path class="bant" d="M22.6 8.6C21.4 5.6 19.4 4 17.4 4M25.4 8.6C26.6 5.6 28.6 4 30.6 4"/><path class="bbody" d="M24 15.5v16.5"/><circle class="bhead" cx="24" cy="11" r="5.2"/><circle class="beye" cx="22.1" cy="10.6" r="1.7"/><circle class="beye" cx="25.9" cy="10.6" r="1.7"/></svg><svg class="cp-alert" viewBox="0 0 26 26" aria-hidden="true"><path d="M3 23 L11 14"/><path d="M13 21 L22 15"/><path d="M2 13 L7 3"/></svg>
+</div>
+<div class="cp-panel">
+<div class="cp-ptop">
+<button class="cp-back" id="back" type="button" aria-label="Back a step"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+<span class="cp-prog" id="prog" aria-hidden="true"></span>
+</div>
+<p class="cp-label" id="label">Where do we start?</p>
+<div class="cp-chips" id="chips"></div>
+<form class="cp-form" id="form" hidden>
+<input class="cp-field" id="field" type="text" autocomplete="off" enterkeyhint="send" aria-label="Type here">
+<button class="cp-skip" id="skip" type="button">Skip</button>
+<button class="cp-send" id="send" type="submit" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+</form>
+<p class="cp-privacy">Nothing is saved or tracked.</p>
+</div>
+</div>
+</div>
+
+</div>
+
+<section class="cp-follow">
+<h2>What is new</h2>
+<p>New apps and updates land here first. If you would rather write, WhatsApp or email is fastest.</p>
+<div class="cp-socials">
+<a class="cp-soc" href="https://wa.me/@_c3z" target="_blank" rel="noopener">WhatsApp</a>
+<a class="cp-soc" href="https://t.me/inxjet" target="_blank" rel="noopener">Telegram</a>
+<a class="cp-soc" href="https://x.com/inxjet" target="_blank" rel="noopener">X</a>
+<a class="cp-soc" href="mailto:abdelrhmanbit@proton.me"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email</a>
+<a class="cp-soc" href="https://github.com/biZenX" target="_blank" rel="noopener">GitHub</a>
+<a class="cp-soc" href="https://mowatib.com" target="_blank" rel="noopener">Mowatib</a>
+<a class="cp-soc" href="https://www.mortakaz.com/@ice" target="_blank" rel="noopener">Mortakaz</a>
+</div>
+<div class="cp-heads" aria-hidden="true">
+<img data-pose="sitgrin" src="assets/img/character/sitgrin-light.svg" alt="">
+<img data-pose="sitwink" src="assets/img/character/sitwink-light.svg" alt="">
+<img data-pose="sitsurprised" src="assets/img/character/sitsurprised-light.svg" alt="">
+<img data-pose="sit" src="assets/img/character/sit-light.svg" alt="">
+<img data-pose="sitsleep" src="assets/img/character/sitsleep-light.svg" alt="">
+</div>
+</section>
+
+</main>
+<script>window.__CHAT={"T":{"choose":"Choose","skip":"Skip","send":"Send","back":"Back a step","wa":"WhatsApp","mail":"Open in mail app","copy":"Copy message","copied":"Copied","select":"Select and copy","again":"Start over","briefTitle":"Your message in Arabic, for Abdulrhman"},"S":{"start":{"pose":"peek","p":[1,5],"label":"Choose","say":["Hey, I'm Bura'i. I ask a few questions, then hand you a message you send yourself.","Where do we start?"],"chips":[["A new project","np1"],["Work together","co1"],["A quick question","faqList"],["Just looking","br1"]]},"np1":{"pose":"peek","p":[2,5],"label":"Choose","key":"type","say":["What are you building?"],"chips":[["Android app","np2","android"],["Wear OS app","np2","wear"],["Web tool","np2","web"],["Something else","np1o","else"]]},"np1o":{"pose":"peek","p":[2,5],"label":"Nothing is saved.","say":["Type what it is."],"input":{"key":"other","ph":"Kind of project","skip":true},"next":"np2"},"np2":{"pose":"peek","p":[3,5],"label":"Choose","key":"stage","say":["Where is it now?"],"chips":[["On paper","np3","paper"],["Design ready","np3","design"],["Half built","np3","half"],["Rebuilding something","np3","rebuild"]]},"np3":{"pose":"peek","p":[4,5],"label":"Choose","key":"when","say":["When do you need it?"],"chips":[["This month","np4","month"],["1–3 months","np4","quarter"],["Flexible","np4","flexible"]]},"np4":{"pose":"peek","p":[5,5],"label":"Nothing is saved.","say":["Your name?"],"input":{"key":"name","ph":"Your name","skip":true},"next":"np5"},"np5":{"pose":"peek","p":[5,5],"label":"Nothing is saved.","say":["Where should I reply?"],"input":{"key":"contact","ph":"Email or handle","skip":true},"next":"brief"},"co1":{"pose":"peek","p":[2,5],"label":"Choose","key":"role","say":["What do you do?"],"chips":[["UI/UX design","co2","ui"],["Backend","co2","backend"],["QA and testing","co2","qa"],["Content and translation","co2","content"],["Something else","co1o","else"]]},"co1o":{"pose":"peek","p":[2,5],"label":"Nothing is saved.","say":["What exactly do you do?"],"input":{"key":"other","ph":"Your field","skip":true},"next":"co2"},"co2":{"pose":"peek","p":[3,5],"label":"Choose","key":"mode","say":["One project or ongoing?"],"chips":[["One project","co3","one"],["Ongoing","co3","ongoing"]]},"co3":{"pose":"peek","p":[4,5],"label":"Nothing is saved.","say":["Where can I see your work?"],"input":{"key":"link","ph":"GitHub or Behance","skip":true},"next":"co4"},"co4":{"pose":"peek","p":[4,5],"label":"Nothing is saved.","say":["Your name?"],"input":{"key":"name","ph":"Your name","skip":true},"next":"co5"},"co5":{"pose":"peek","p":[5,5],"label":"Nothing is saved.","say":["Where should I reply?"],"input":{"key":"contact","ph":"Email or handle","skip":true},"next":"brief"},"q1":{"pose":"peek","p":[2,4],"label":"Choose","key":"topic","say":["Ask away."],"chips":[["Pricing","q2","pricing"],["Availability","q2","availability"],["Your stack","q2","stack"],["Something else","q1o","else"]]},"q1o":{"pose":"peek","p":[2,3],"label":"Nothing is saved.","say":["What is it about?"],"input":{"key":"other","ph":"Topic","skip":true},"next":"q2"},"q2":{"pose":"peek","p":[3,4],"label":"Nothing is saved.","say":["Go ahead, in your own words."],"input":{"key":"question","ph":"Your question","skip":true},"next":"q3"},"q3":{"pose":"peek","p":[3,4],"label":"Nothing is saved.","say":["And your name?"],"input":{"key":"name","ph":"Your name","skip":true},"next":"q4"},"q4":{"pose":"peek","p":[4,4],"label":"Nothing is saved.","say":["Where should I reply?"],"input":{"key":"contact","ph":"Email or handle","skip":true},"next":"brief"},"br1":{"pose":"surprised","p":[2,2],"label":"Choose","say":["Take your time. I'm here if you need anything."],"chips":[["See the work","index.html#work"],["What is new","index.html#follow"],["That is all","br2"]]},"br2":{"pose":"grin","p":[2,2],"label":"Choose","say":["Good. If you want to send a line, the message is ready."],"chips":[["Write a message","start"],["See the work","index.html#work"]]},"brief":{"pose":"grin","p":[5,5],"brief":true}},"F":{"label":"Choose","say":["Ask me any of these."],"chips":["Message Abdulrhman","Another question","See the work"],"unknown":"I don't have that one. Send him a message and he'll answer.","items":[["What does he build?","Android apps, web apps, WhatsApp and Telegram bots, and penetration testing."],["What does he work with?","Python, Node.js, Kotlin, Java, React, Flutter, and Jetpack Compose for Android."],["Where can I see his work?","Mowatib at mowatib.com and Wafeer on Android, and the code at github.com/biZenX."],["What is Mowatib?","An Arabic web workspace with a Pomodoro timer, a kanban board, habits and a calendar. Over 1,300 users."],["What is GitForge?","A GitHub client for Android, still in beta."],["How much does it cost?","It depends on the project. Send the idea and you'll get a reply."],["When is he available?","Not in the mornings. Friday, Saturday, Sunday and Tuesday are the best days."],["Where does he work from?","Egypt, remote."],["Does he take small projects?","Yes, small ones and large ones."],["Can he change an existing app?","Yes, he can change and extend an existing app."],["Security work?","Penetration testing training and CTF challenges."],["Who owns the code?","The client owns the code once the full amount is paid. Later changes are agreed separately, and store accounts stay in the client's name."]]}};window.__MSG={"greet":"السلام عليكم أستاذ عبدالرحمن،","bye":"شكرًا لك،","replyHere":"ويمكنك الرد على هذه الرسالة نفسها.","contact":"للتواصل: {v}","askNP":"هل يمكننا العمل على المشروع معًا؟ وأودّ أن أعرف الخطوة الأولى وما الذي تحتاجه مني.","askCO":"هل يمكننا التحدث قليلًا لنرى إن كان هناك مجال للتعاون؟","askQ":"ويسعدني أن تردّ عليّ في أقرب وقت.","open":"أنا {n}، و","coOnlyName":"أنا {n}.","coRole":"{open}أعمل في مجال {role}.","coLike":"اطلعت على أعمالك وأعجبني أسلوبها، وأودّ أن نعمل معًا{mode}.","coLink":"هذه أعمالي إن أحببت الاطلاع عليها: {link}","npHead":"لديّ فكرة {ty}","npHeadOther":"لديّ فكرة: {other}","npHeadNone":"لديّ فكرة لمشروع","qHead":"لديّ سؤال عن {topic}","qHeadNone":"لديّ سؤال","subj":{"np":"مشروع جديد","co":"عمل مشترك","q":"سؤال"},"subjFrom":"{k} من {n}","map":{"type":{"android":"تطبيق أندرويد","wear":"تطبيق ساعة Wear OS","web":"أداة ويب"},"stage":{"paper":"وهي ما زالت على الورق","design":"والتصميم جاهز","half":"وهي في منتصف البناء","rebuild":"والهدف إعادة بناء شيء موجود"},"when":{"month":"وأحتاج إليها خلال هذا الشهر","quarter":"وأحتاج إليها خلال ١–٣ أشهر","flexible":"والوقت مرن"},"role":{"ui":"تصميم UI/UX","backend":"برمجة الخادم","qa":"الاختبار والجودة","content":"المحتوى والترجمة"},"mode":{"one":"في مشروع واحد فقط","ongoing":"بشكل مستمر لا في مشروع واحد"},"topic":{"pricing":"الأسعار","availability":"المواعيد المتاحة","stack":"الأدوات التي تعمل بها"}}};</script><script src="assets/js/contact.js"></script>
+<script src="assets/js/langsw.js"></script></body>
+</html>

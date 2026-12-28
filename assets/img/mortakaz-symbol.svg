@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="64"
+   height="64"
+   viewBox="97.911 0.0055 36.589 36.589"
+   version="1.1"
+   id="svg1"
+   sodipodi:docname="logo-light.svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:document-units="mm"
+     showgrid="false"
+     showguides="true">
+    <sodipodi:guide
+       position="97.951308,36.604043"
+       orientation="1,0"
+       id="guide1878"
+       inkscape:locked="false" />
+  </sodipodi:namedview>
+  <defs
+     id="defs1" />
+  <g
+     inkscape:label="Layer 1"
+     inkscape:groupmode="layer"
+     id="layer1"
+     transform="translate(-22.669561,-59.595894)">
+    <g
+       id="g8"
+       inkscape:label="logo"
+       transform="matrix(1.4944723,0,0,1.4944723,-87.539932,-6.1517142)">
+      
+    </g>
+    <g
+       inkscape:label="logo"
+       inkscape:groupmode="layer"
+       id="layer1-3"
+       transform="matrix(0.69172984,0,0,0.69172984,68.508364,-22.458621)">
+      <rect
+         style="fill:#0D5FB3;fill-opacity:1;stroke-width:0.186642"
+         id="rect448"
+         width="52.916668"
+         height="52.916668"
+         x="75.336494"
+         y="118.6222"
+         ry="8.0223255" />
+      <g
+         id="g19"
+         inkscape:label="symbol"
+         transform="matrix(0.47907844,0,0,0.47907844,89.55374,107.44011)"
+         style="display:inline;fill:#0D5FB3;fill-opacity:1">
+        <path
+           fill="currentColor"
+           d="M -1.0584584,93.078745 21.115299,43.351973 c 1.77703,-3.9878 7.09307,-3.9878 8.87312,0 l 22.17374,49.726772 c 2.00896,4.502881 -2.4517,9.177365 -6.63224,6.945525 l -17.78237,-9.493608 c -1.38247,-0.737659 -3.01192,-0.737659 -4.39138,0 L 5.5737906,100.02427 c -4.180539,2.22877 -8.644206,-2.439656 -6.632249,-6.945525"
+           id="path18"
+           style="fill:#ffffff;fill-opacity:1;stroke-width:3.01192" />
+        <path
+           fill="currentColor"
+           d="m -12.320074,111.83568 a 4.9400522,4.9400522 0 0 1 4.9400517,-4.94011 H 58.487331 a 4.9400522,4.9400522 0 0 1 0,9.8801 H -7.3800223 a 4.9400522,4.9400522 0 0 1 -4.9400517,-4.93999"
+           id="path19"
+           style="fill:#ffffff;fill-opacity:1;stroke-width:6.58674" />
+      </g>
+    </g>
+  </g>
+</svg>

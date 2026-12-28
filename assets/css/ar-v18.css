@@ -1,0 +1,72 @@
+/* v18: living characters (eyes, blink, look-around, mouth, reactions), top head sits ON the card edge,
+   strings tied to something, official Qabilah mark. transform/opacity only. */
+.hang,.pk{--pbg:var(--bg)}
+.follow-wrap .pk-row{--pbg:var(--accent)}
+.kd path.ch-p,.kl path.ch-p{fill:var(--pbg)}
+.follow-wrap .pk-row .kl path.ch-p{fill:var(--accent)}
+.hang svg,.pk svg{--lx:0;--ly:0}
+.hang .ch-e,.hang .ch-p,.pk .ch-e,.pk .ch-p,.hang .ch-m,.pk .ch-m,.hang .ch-l,.pk .ch-l{transform-box:fill-box;transform-origin:center;
+  transition:transform .14s ease-out}
+/* look around: the eye shapes slide inside the face (units are SVG user units) */
+.ch-e{translate:calc(var(--lx) * 7px) calc(var(--ly) * 5px)}
+.ch-p{translate:calc(var(--lx) * 6px) calc(var(--ly) * 5px)}
+.ch-l{translate:calc(var(--lx) * 3px) calc(var(--ly) * 2px)}
+.ch-m{translate:calc(var(--lx) * 3px) calc(var(--ly) * 2px)}
+/* blink */
+.blink .ch-e,.blink .ch-p{transform:scaleY(.08)}
+/* mouth while talking, and on a reaction */
+@keyframes ch-talk{from{transform:scaleY(.45)}to{transform:scaleY(1.45)}}
+.hang.talk .ch-m{animation:ch-talk .24s ease-in-out infinite alternate}
+.react .ch-m{transform:scale(1.35,1.6)}
+.react .ch-l{transform:translateY(-9px)}
+.react .ch-e{transform:scale(1.14)}
+/* whole body reactions */
+@keyframes ch-hop{0%{translate:0 0;rotate:0}25%{translate:0 -16px;rotate:-6deg}55%{translate:0 2px;rotate:5deg}78%{translate:0 -5px;rotate:-2deg}100%{translate:0 0;rotate:0}}
+.hang{cursor:pointer;pointer-events:auto}
+.hang.react svg{animation:ch-hop .65s cubic-bezier(.3,.7,.4,1) 1;transform-origin:50% 0}
+.hang.talk svg{animation:k-nod .3s ease-in-out infinite alternate}
+.hang.react.talk svg{animation:ch-hop .65s cubic-bezier(.3,.7,.4,1) 1}
+/* peeking heads: duck behind the edge and pop back up */
+.pk svg{translate:0 var(--duck,0%);rotate:calc(var(--lx) * 2.2deg);transform-origin:50% 100%;transition:translate .38s cubic-bezier(.3,1.4,.5,1),rotate .25s ease-out}
+.pk.ducked svg{--duck:62%}
+.pk{pointer-events:auto;cursor:pointer}
+.pk-row{pointer-events:none}
+.pk-row .pk{pointer-events:auto}
+@keyframes ch-pop{0%{translate:0 0}40%{translate:0 -14%}100%{translate:0 0}}
+.pk.react svg{animation:ch-pop .5s ease-out 1}
+
+/* top head: ground line sits exactly on the card's top edge */
+.follow-wrap .pk.top{top:auto;bottom:calc(100% - 9px);z-index:0}
+@media (max-width:640px){.follow-wrap .pk.top{top:auto;bottom:calc(100% - 8px)}}
+.follow-wrap .pk.top svg.kd{filter:drop-shadow(0 0 3px rgba(138,218,174,.32))}
+
+/* strings: tied to the thing above. --up is how far above the dangle the anchor is (set by life.js) */
+.dangle{--half:62px;--pad:clamp(26px,6vw,70px);padding-inline-start:var(--pad)}
+.dangle .string{inset-inline-start:calc(var(--pad) + var(--half));top:calc(-1px * var(--up,0));height:calc(64px + 1px * var(--up,0));
+  transform-origin:50% 0}
+.dangle .string::before{content:"";position:absolute;top:0;left:50%;width:9px;height:9px;margin-left:-4.5px;margin-top:-3px;border-radius:50%;background:var(--ink)}
+.dangle .string.noanchor::before{display:none}
+@media (max-width:640px){.dangle{--half:50px}}
+.end-say{margin-top:0}
+.end-say .dangle{min-height:260px}
+/* contact section: the pills are what the figure hangs from */
+.socials{position:relative;z-index:1}
+
+/* pills on the follow card: readable on the lime card */
+.follow-panel .mini-links .pill{background-color:rgba(255,255,255,.55);border-color:var(--on-accent);color:var(--on-accent)}
+.follow-panel .mini-links .pill:hover{color:var(--accent)}
+
+/* official Qabilah mark inside the black circle */
+.soc .gl svg.qlogo{width:44%;height:44%}
+
+@media (prefers-reduced-motion:reduce){
+  .hang svg,.pk svg{animation:none!important}
+  .blink .ch-e,.blink .ch-p{transform:none}
+}
+
+/* v19: the hand mask in the think pose is static (it covers a dark fill underneath; moving it showed a blob) */
+.kd path.ch-h,.kl path.ch-h{fill:var(--pbg)}
+/* bottom row: all six heads the same size and the same height, never half-ducked */
+.follow-panel.in .pk-row .pk,.follow-panel.in .pk-row .pk.big{translate:0 28%}
+.pk-row .pk,.pk-row .pk.big{width:clamp(50px,14.5%,104px)}
+.pk-row .pk.ducked svg{--duck:0%}

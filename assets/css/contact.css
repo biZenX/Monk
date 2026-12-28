@@ -1,0 +1,183 @@
+/* v35 contact page: a drawn character walks you through a message.
+   Own namespace (.cp-) so nothing on the rest of the site changes. */
+
+body.cp{padding-bottom:0}
+
+/* ---------- top bar ---------- */
+.cp-bar{position:relative;z-index:6;display:flex;align-items:center;gap:14px;padding:18px var(--gutter) 6px}
+.cp #theme{position:static;inset:auto;flex:0 0 auto}
+.cp .lang{position:relative;inset:auto;padding:0;flex:0 0 auto}
+.cp-home{margin-inline-end:auto;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 4px;font-family:var(--font-meta);font-size:14px;color:var(--muted)}
+.cp-home:hover{color:var(--ink)}
+.cp-home svg{width:17px;height:17px}
+
+/* ---------- shell ---------- */
+.cp-wrap{max-width:1180px;margin:0 auto;padding:0 var(--gutter) 40px}
+.cp-intro{padding:clamp(2px,1.5vw,14px) 0 clamp(14px,2.4vw,22px)}
+.cp-intro h1{font-family:var(--font-talk);font-size:clamp(34px,9.6vw,64px);line-height:1.25;font-weight:400;text-wrap:balance}
+.cp-lede{max-width:34ch;margin-top:14px;font-family:var(--font-body);font-size:clamp(15px,3.9vw,17px);line-height:1.85;color:var(--ink)}
+.cp-note{max-width:36ch;margin-top:10px;font-family:var(--font-meta);font-size:13px;line-height:1.7;color:var(--muted)}
+.cp-privacy{margin:10px 0 0;font-family:var(--font-meta);font-size:11.5px;line-height:1.6;color:rgb(28 26 36 / .55);text-align:center}
+
+/* ---------- stage: log + panel, character on the panel edge ---------- */
+.cp-stage{--mw:170px;position:relative;display:flex;flex-direction:column;height:var(--stage-h,560px);min-height:400px;max-width:520px;margin:0 auto}
+.cp-log{flex:1 1 0;display:flex;flex-direction:column;gap:10px;padding:10px 0 calc(var(--mw) * 1.78);min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.cp-log::-webkit-scrollbar{width:6px}
+.cp-log::-webkit-scrollbar-thumb{background:var(--line);border-radius:3px}
+
+.cp-bub{align-self:flex-start;max-width:86%;padding:11px 15px;border-radius:18px 18px 18px 5px;background:var(--accent);color:var(--on-accent);
+  font-family:var(--font-body);font-size:15.5px;line-height:1.65;overflow-wrap:anywhere;animation:cp-in .34s var(--snap) both}
+[dir=rtl] .cp-bub{border-radius:18px 18px 5px 18px}
+.cp-bub.me{align-self:flex-end;background:transparent;color:var(--ink);border:1.5px solid var(--line);border-radius:18px 18px 5px 18px;font-size:15px}
+[dir=rtl] .cp-bub.me{border-radius:18px 18px 18px 5px}
+@keyframes cp-in{from{opacity:0;transform:translateY(6px) scale(.98)}to{opacity:1;transform:none}}
+.cp-bub.typing{display:inline-flex;gap:5px;align-items:center;padding:14px 16px}
+.cp-bub.typing i{width:6px;height:6px;border-radius:50%;background:var(--on-accent);opacity:.45;animation:cp-dot 1s infinite}
+.cp-bub.typing i:nth-child(2){animation-delay:.15s}
+.cp-bub.typing i:nth-child(3){animation-delay:.3s}
+@keyframes cp-dot{0%,60%,100%{opacity:.35;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
+
+/* the message the character hands over */
+.cp-brief{border:1.5px solid var(--accent);border-radius:18px;padding:14px 16px;background:var(--surface);max-width:100%;animation:cp-in .34s var(--snap) both}
+.cp-brief h3{margin:0 0 10px;font-family:var(--font-meta);font-size:13px;letter-spacing:.04em;color:var(--muted);font-weight:400}
+.cp-msg{margin:0;font-family:var(--font-body);font-size:14.5px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere;text-align:start}
+.cp-brief dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0;font-family:var(--font-body);font-size:14.5px;line-height:1.5}
+.cp-brief dt{color:var(--muted);font-family:var(--font-meta);font-size:13px;white-space:nowrap}
+.cp-brief dd{margin:0;overflow-wrap:anywhere}
+.cp-brief .cp-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.cp-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:999px;padding:11px 16px;border:1.5px solid var(--accent);background:var(--accent);color:var(--on-accent);
+  font-family:var(--font-meta);font-size:14px;cursor:pointer;text-align:center}
+.cp-btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.cp-panel .cp-btn{background:var(--on-accent);color:var(--accent);border-color:var(--on-accent)}
+.cp-panel .cp-btn.ghost{background:transparent;color:var(--on-accent);border-color:rgb(28 26 36 / .4)}
+.cp-btn:active{transform:scale(.98)}
+
+/* ---------- the mint panel ---------- */
+.cp-panelwrap{position:relative;margin-top:auto}
+.cp-mascot{position:absolute;left:50%;width:var(--mw);bottom:calc(100% - 2px);
+  translate:-50% 0;pointer-events:none;z-index:3;transition:opacity .3s}
+.cp-mascot img{width:100%;height:auto;display:block}
+[data-theme=dark] .cp-mascot img{filter:drop-shadow(0 2px 2px rgb(0 0 0 / .45))}
+.cp-mascot .zzz{position:absolute;top:0;inset-inline-end:-2%;font-family:var(--font-meta);font-size:15px;color:var(--accent);opacity:0;transition:opacity .4s}
+.cp-mascot.sleeping .zzz{opacity:1;animation:cp-zzz 3s ease-in-out infinite}
+@keyframes cp-zzz{0%,100%{transform:translateY(0) rotate(-6deg);opacity:.5}50%{transform:translateY(-6px) rotate(4deg);opacity:1}}
+
+.cp-panel{position:relative;z-index:2;background:var(--accent);color:var(--on-accent);border-radius:26px 26px 0 0;padding:15px 17px 18px;
+  box-shadow:0 -12px 34px rgb(0 0 0 / .10)}
+.cp-ptop{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:34px}
+.cp-back{width:34px;height:34px;border-radius:50%;border:1.5px solid rgb(28 26 36 / .3);background:none;color:inherit;display:grid;place-items:center;cursor:pointer;
+  opacity:0;pointer-events:none;transition:opacity .25s}
+.cp-back[data-on]{opacity:1;pointer-events:auto}
+.cp-back svg{width:16px;height:16px}
+.cp-prog{display:flex;gap:6px;align-items:center}
+.cp-prog i{width:16px;height:5px;border-radius:3px;background:rgb(28 26 36 / .16);transition:background .3s}
+.cp-prog i.on{background:var(--on-accent)}
+.cp-label{margin:9px 0 10px;font-family:var(--font-meta);font-size:13.5px;line-height:1.5;color:rgb(28 26 36 / .72)}
+.cp-chips{display:flex;flex-wrap:wrap;gap:8px}
+.cp-chip{display:inline-flex;align-items:center;gap:6px;border:1.5px solid rgb(28 26 36 / .4);background:rgb(255 255 255 / .22);color:inherit;border-radius:999px;
+  padding:9px 15px;font-family:var(--font-body);font-size:14.5px;line-height:1.3;cursor:pointer;transition:background .18s,transform .18s}
+.cp-chip:hover{background:rgb(255 255 255 / .5)}
+.cp-chip:active{transform:scale(.97)}
+.cp-chip svg{width:13px;height:13px;opacity:.7}
+
+.cp-form{display:flex;gap:8px;margin-top:11px}
+.cp-field{flex:1 1 auto;min-width:0;background:var(--on-accent);color:#F5F3F8;border:1.5px solid var(--on-accent);border-radius:999px;padding:12px 17px;
+  font-family:var(--font-body);font-size:15px}
+.cp-field::placeholder{color:rgb(245 243 248 / .5)}
+.cp-field:focus{outline:2px solid var(--on-accent);outline-offset:2px}
+.cp-skip{flex:0 0 auto;border:1.5px solid rgb(28 26 36 / .4);background:none;color:inherit;border-radius:999px;padding:0 15px;font-family:var(--font-meta);font-size:14px;cursor:pointer}
+.cp-send{flex:0 0 auto;width:46px;height:46px;border-radius:50%;border:none;background:var(--on-accent);color:var(--accent);display:grid;place-items:center;cursor:pointer}
+.cp-send svg{width:19px;height:19px}
+.cp-send[disabled]{opacity:.35;cursor:default}
+[dir=rtl] .cp-send svg{transform:scaleX(-1)}
+.cp-form[hidden],.cp-chips[hidden],.cp-label[hidden]{display:none}
+
+/* ---------- follow panel ---------- */
+.cp-follow{margin-top:clamp(28px,6vw,54px);background:var(--accent);color:var(--on-accent);border-radius:26px;padding:26px 22px 0;position:relative;overflow:hidden}
+.cp-follow h2{margin:0;font-family:var(--font-card);font-size:clamp(24px,6vw,34px);font-weight:400;line-height:1.5}
+.cp-follow p{margin:8px 0 0;font-family:var(--font-body);font-size:15px;line-height:1.8;max-width:44ch}
+.cp-socials{display:flex;flex-wrap:wrap;gap:9px;margin:18px 0 0}
+.cp-soc{display:inline-flex;align-items:center;gap:7px;border:1.5px solid rgb(28 26 36 / .35);border-radius:999px;padding:9px 15px;font-family:var(--font-meta);font-size:14px;color:inherit}
+.cp-soc:hover{background:rgb(255 255 255 / .4)}
+.cp-soc svg{width:15px;height:15px}
+.cp-heads{display:flex;align-items:flex-end;justify-content:center;gap:clamp(2px,2vw,14px);height:86px;margin-top:18px;overflow:hidden}
+.cp-heads img{display:block;width:var(--hw,104px);height:auto;transform:translateY(3%);transform-origin:bottom center}
+.cp-heads img:nth-child(2n){--hw:clamp(64px,17vw,92px)}
+.cp-heads img:nth-child(3n){--hw:clamp(56px,15vw,80px);transform:translateY(6%) rotate(-4deg)}
+.cp-heads img:nth-child(4n){transform:translateY(4%) rotate(3deg)}
+
+/* ---------- desktop ---------- */
+@media (min-width:900px){
+  .cp-wrap{padding-bottom:60px}
+  .cp-grid{display:grid;grid-template-columns:minmax(300px,420px) minmax(400px,500px);gap:clamp(32px,5vw,76px);align-items:start;justify-content:center}
+  .cp-intro{position:sticky;top:clamp(24px,6vh,70px);padding-top:clamp(20px,6vh,60px);justify-self:end;max-width:420px}
+  .cp-intro h1{font-size:clamp(46px,5.2vw,72px)}
+  .cp-stage{height:clamp(560px,74svh,720px);min-height:0}
+  .cp-stage{--mw:200px}
+  .cp-follow{margin-top:clamp(40px,7vw,80px)}
+}
+@media (min-width:900px) and (max-height:820px){
+  .cp-stage{min-height:540px}
+}
+
+@media (max-width:699px){
+  .cp-lede{display:none}
+  .cp-intro h1{font-size:clamp(30px,8.4vw,44px)}
+  .cp-intro{padding-bottom:10px}
+}
+@media (prefers-reduced-motion:reduce){
+  .cp-bub,.cp-brief{animation:none}
+  .cp-bub.typing i{animation:none;opacity:.6}
+  .cp-mascot.sleeping .zzz{animation:none;opacity:1}
+}
+
+/* ---------- v38: he sits on the chat with his legs over the edge, and a butterfly ---------- */
+.cp-alert{position:absolute;top:5%;inset-inline-end:-7%;width:calc(var(--mw) * .17);overflow:visible;pointer-events:none;opacity:0;transition:opacity .25s}
+.cp-mascot.alert .cp-alert{opacity:1}
+.cp-alert path{fill:none;stroke:#224939;stroke-width:5;stroke-linecap:round}
+[data-theme=dark] .cp-alert path{stroke:#8ADAAE}
+.cp-bfly{position:absolute;top:4%;inset-inline-start:-16%;width:calc(var(--mw) * .30);overflow:visible;pointer-events:none;
+  --d:1;animation:cp-bob 2.6s ease-in-out infinite,cp-path 19s ease-in-out infinite,cp-bank 19s ease-in-out infinite}
+[dir=rtl] .cp-bfly{--d:-1}
+.cp-bfly .bw{fill:var(--accent);stroke:#224939;stroke-width:2;stroke-linejoin:round}
+.cp-bfly .bbody,.cp-bfly .bant{fill:none;stroke:#224939;stroke-width:2.4;stroke-linecap:round}
+.cp-bfly .bhead{fill:#224939}
+.cp-bfly .beye{fill:var(--accent)}
+[data-theme=dark] .cp-bfly .bw{stroke:#8ADAAE}
+[data-theme=dark] .cp-bfly .bbody,[data-theme=dark] .cp-bfly .bant{stroke:#8ADAAE}
+[data-theme=dark] .cp-bfly .bhead{fill:#8ADAAE}
+[data-theme=dark] .cp-bfly .beye{fill:#121117}
+.cp-bfly .bfl,.cp-bfly .bfr{transform-origin:24px 20px;animation:cp-flap .55s ease-in-out infinite alternate}
+@keyframes cp-flap{from{transform:scaleX(1)}to{transform:scaleX(.66)}}
+@keyframes cp-bob{0%,100%{transform:translateY(0) rotate(-5deg)}30%{transform:translateY(-4px) rotate(4deg)}60%{transform:translateY(2px) rotate(-3deg)}}
+@keyframes cp-bfly-old{0%,100%{transform:translate(0,0) rotate(-7deg)}25%{transform:translate(-5px,-6px) rotate(5deg)}50%{transform:translate(3px,-11px) rotate(-4deg)}75%{transform:translate(6px,-4px) rotate(6deg)}}
+@media (prefers-reduced-motion:reduce){.cp-bfly,.cp-bfly .bfl,.cp-bfly .bfr{animation:none}}
+@keyframes cp-path{0.0%{translate:calc(var(--mw)*0*var(--d)) calc(var(--mw)*0)}8.3%{translate:calc(var(--mw)*-0.04*var(--d)) calc(var(--mw)*-0.08)}16.7%{translate:calc(var(--mw)*0.14*var(--d)) calc(var(--mw)*-0.15)}25.0%{translate:calc(var(--mw)*0.42*var(--d)) calc(var(--mw)*-0.17)}33.3%{translate:calc(var(--mw)*0.74*var(--d)) calc(var(--mw)*-0.14)}41.7%{translate:calc(var(--mw)*0.98*var(--d)) calc(var(--mw)*-0.04)}50.0%{translate:calc(var(--mw)*1.06*var(--d)) calc(var(--mw)*0.12)}58.3%{translate:calc(var(--mw)*0.9*var(--d)) calc(var(--mw)*0.07)}66.7%{translate:calc(var(--mw)*0.62*var(--d)) calc(var(--mw)*-0.04)}75.0%{translate:calc(var(--mw)*0.34*var(--d)) calc(var(--mw)*0.02)}83.3%{translate:calc(var(--mw)*0.08*var(--d)) calc(var(--mw)*0.14)}91.7%{translate:calc(var(--mw)*-0.05*var(--d)) calc(var(--mw)*0.05)}100.0%{translate:calc(var(--mw)*0*var(--d)) calc(var(--mw)*0)}}
+@keyframes cp-bank{0.0%{rotate:-8deg}8.3%{rotate:-14deg}16.7%{rotate:6deg}25.0%{rotate:10deg}33.3%{rotate:8deg}41.7%{rotate:-6deg}50.0%{rotate:-18deg}58.3%{rotate:-10deg}66.7%{rotate:4deg}75.0%{rotate:12deg}83.3%{rotate:-4deg}91.7%{rotate:-8deg}100.0%{rotate:-8deg}}
+@media (prefers-reduced-motion:reduce){.cp-bfly{animation:none}}
+.cp-alert{display:none!important}
+.cp-heads{align-items:flex-start;height:84px;gap:2px}.cp-heads img{transform:none!important;--hw:clamp(46px,14.2vw,84px)!important;width:var(--hw)}
+
+#mascotsvg{position:absolute;inset:0;pointer-events:none}
+#mascotsvg svg{width:100%;height:100%;display:block;transform-origin:50% 100%;will-change:transform}
+[data-theme=dark] #mascotsvg svg{filter:drop-shadow(0 2px 2px rgb(0 0 0 / .45))}
+.cp-mascot img#mascot.hid{opacity:0}
+.cp-bfly{inset:auto!important;left:0!important;top:0!important;animation:none!important;transform-origin:50% 50%;will-change:transform}
+
+/* v59: the contact title must never clip on a narrow phone */
+.cp-intro h1{overflow-wrap:anywhere;text-wrap:pretty}
+
+/* v60: the FAQ list is long, so it scrolls inside the panel and keeps the log readable */
+.cp-chips.tall{overflow-y:auto;overscroll-behavior:contain;padding-inline-end:2px;scrollbar-width:thin;-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 26px),transparent)}
+.cp-chips.faq{gap:6px}
+.cp-chips.faq .cp-chip{font-size:12px;padding:7px 9px;line-height:1.45}
+
+/* ---- v74 trial ----
+   the contact heading in the 900 display face is wider than OY Mandisa was:
+   it needs 507px at 66.56px for one line, the column is 420px, so the desktop
+   size is capped at 54px (411px) and the heading stays on one line. Its
+   leading grows so the deep descenders clear the first chat bubble on phones. */
+@media (min-width:900px){.cp-intro h1{font-size:clamp(46px,4.3vw,54px)}}
+html[lang=ar] .cp-intro h1{line-height:1.45}
+html[lang=ar] .cp-bub{line-height:1.8}
+@media (max-width:699px){.cp-log{padding-top:18px}}

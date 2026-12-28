@@ -1,0 +1,86 @@
+/* v12: real characters. They hang on a string under a frame, peek over and out of the follow card,
+   and talk in a bubble beside them. All inline SVG, transform/opacity only. */
+.ch-char,.chatter{display:none}
+.hang,.pk{--ch-body:#FFF7EC;--ch-ink:#1C1A24;--ch-leaf:#9ACB4A;--ch-cheek:#FFB89A;--ch-eye:#1C1A24;--ch-glint:#FFF7EC;--ch-brow:#1C1A24}
+.pk.green{--ch-body:#D4EEA0;--ch-glint:#D4EEA0}
+.pk.ink{--ch-body:#1C1A24;--ch-eye:#FFF7EC;--ch-glint:#1C1A24;--ch-brow:#FFF7EC;--ch-cheek:#6b4a48}
+.hang svg,.pk svg{display:block;width:100%;height:auto;overflow:visible}
+.c-head,.c-body,.c-hand,.c-foot{fill:var(--ch-body);stroke:var(--ch-ink);stroke-width:3.4;stroke-linejoin:round}
+.c-arm,.c-leg,.c-stem,.c-belly{fill:none;stroke:var(--ch-ink);stroke-width:3.6;stroke-linecap:round}
+.c-brow{fill:none;stroke:var(--ch-brow);stroke-width:3.6;stroke-linecap:round}
+.c-sprout{fill:var(--ch-leaf);stroke:var(--ch-ink);stroke-width:3.2;stroke-linejoin:round}
+.c-eye{fill:var(--ch-eye);transform-box:fill-box;transform-origin:50% 50%;animation:hg-blink 6s infinite}
+.c-eye.b{animation-delay:.12s}
+.c-glint{fill:var(--ch-glint)}
+.c-cheek{fill:var(--ch-cheek);opacity:.8}
+.c-mouth{fill:var(--ch-eye);transform-box:fill-box;transform-origin:50% 30%;scale:1 .35}
+.c-legs{transform-box:fill-box;transform-origin:50% 0}
+.c-warm{transform-box:fill-box;transform-origin:50% 0}
+@keyframes hg-blink{0%,92%,100%{scale:1 1}95%{scale:1 .08}}
+@keyframes hg-talk{from{scale:1 .35}to{scale:1 1.2}}
+@keyframes hg-sway{0%,100%{rotate:-4deg}50%{rotate:4deg}}
+@keyframes hg-kick{0%,100%{rotate:7deg}50%{rotate:-7deg}}
+@keyframes hg-wave{0%,100%{rotate:0deg}50%{rotate:-28deg}}
+
+/* hanging character + bubble beside it, under a frame */
+.dangle{position:relative;display:flex;align-items:flex-start;gap:12px;
+  margin:0 0 clamp(26px,4vw,48px);padding-inline-start:clamp(26px,6vw,70px);min-height:176px}
+.dangle .string{position:absolute;top:0;inset-inline-start:calc(clamp(26px,6vw,70px) + 36px);width:2.4px;height:58px;margin-inline-start:-1.2px;background:var(--ink);
+  transform-origin:50% 0;scale:1 0;transition:scale .8s var(--spring)}
+.dangle .hang{flex:none;position:relative;width:76px;margin-top:50px;transform-origin:50% 0;translate:0 -90px;opacity:0;transition:translate .9s var(--spring),opacity .3s}
+.dangle.on .string{scale:1 1}
+.dangle.on .hang{translate:0 0;opacity:1}
+.dangle .hang.talk .c-mouth{animation:hg-talk .26s ease-in-out infinite alternate}
+.dangle .hang.talk .c-warm{animation:hg-wave .5s ease-in-out 3}
+.bubble2{position:relative;margin-top:62px;max-width:min(calc(100vw - 190px),400px)}
+.bubble2 .say{position:relative;margin:0;width:fit-content;padding:12px 18px;border-radius:22px;border-end-start-radius:6px;
+  background:var(--accent);color:var(--on-accent);font-family:var(--font-body);font-size:16px;line-height:1.75;font-weight:500;
+  box-shadow:0 18px 34px -24px rgba(20,18,26,.8);
+  opacity:0;scale:.5;transform-origin:100% 60%;transition:opacity .3s ease,scale .6s var(--spring)}
+.bubble2 .say.on{opacity:1;scale:1}
+.say .wd{display:inline-block;opacity:0;translate:0 6px;transition:opacity .25s ease,translate .35s ease;transition-delay:calc(var(--n) * 75ms + .2s)}
+.say.on .wd{opacity:1;translate:0 0}
+.bubble2 .bx{position:absolute;top:-14px;inset-inline-end:-14px;width:26px;height:26px;border-radius:50%;border:0;background:var(--ink);color:var(--surface);font-size:11px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.dangle.off .bubble2{display:none}
+.end-say{margin-top:clamp(40px,6vw,80px)}
+
+/* follow card: heads peek from the bottom edge inside the card and one over the top edge */
+.follow-wrap{position:relative;margin-top:60px;margin-bottom:0}
+.follow-wrap .follow-panel{position:relative;z-index:1;padding-top:clamp(40px,6vw,64px);padding-bottom:clamp(110px,16vw,150px)}
+.pk.top{position:absolute;z-index:0;top:-48px;inset-inline-start:58%;width:92px;translate:0 40px;transition:translate .8s var(--spring) .3s}
+.follow-wrap.in .pk.top{translate:0 0}
+.pk-row{position:absolute;z-index:1;inset-inline:0;bottom:0;height:clamp(84px,13vw,130px);pointer-events:none;overflow:hidden}
+.pk-row .pk{position:absolute;bottom:0;inset-inline-start:var(--x);width:clamp(62px,10vw,104px);translate:0 100%;
+  transition:translate .75s var(--spring) var(--d)}
+.pk-row .pk.big{width:clamp(84px,14vw,140px)}
+.follow-panel.in .pk-row .pk{translate:0 28%}
+.follow-panel.in .pk-row .pk.big{translate:0 14%}
+.pk-row .pk.cream{--ch-body:#FFF7EC}
+.pk-row .pk svg{animation:hg-bob 4s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes hg-bob{0%,100%{translate:0 0}50%{translate:0 -6px}}
+.pk-row .pk .c-hand{display:none}
+
+/* round social buttons */
+.soc-row{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(14px,3vw,28px);margin-top:12px;position:relative;z-index:2}
+.soc{display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--on-accent);text-decoration:none;font-family:var(--font-body);font-size:14px;font-weight:600}
+.soc img{width:clamp(58px,9vw,72px);aspect-ratio:1;border-radius:50%;object-fit:cover;background:#111;border:2.5px solid var(--on-accent);
+  transition:transform .6s var(--spring)}
+.soc:hover img,.soc:focus-visible img{transform:translateY(-6px) rotate(-8deg)}
+.mini-links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:10px;position:relative;z-index:2}
+.card,.follow-panel{overflow:hidden}
+@media (max-width:640px){.dangle .hang{width:64px}.bubble2{max-width:calc(100vw - 168px)}.bubble2 .say{font-size:15px}
+  .pk.top{inset-inline-start:48%;width:76px}}
+@media (prefers-reduced-motion:reduce){
+  .dangle .string{scale:1 1;transition:none}.dangle .hang{translate:0 0;opacity:1;transition:none}
+  .bubble2 .say,.say .wd{opacity:1;scale:1;translate:0 0;transition:none}
+  .pk.top{translate:0 0}.follow-panel .pk-row .pk{translate:0 28%}
+  .hang,.hang *,.pk,.pk *{animation:none!important}
+}
+
+/* v13: boim-style monochrome glyph buttons */
+.soc-row{gap:clamp(12px,3vw,20px)}
+.soc .gl{display:grid;place-items:center;width:clamp(52px,8.5vw,64px);aspect-ratio:1;border-radius:50%;background:#141414;color:#fff;
+  transition:transform .6s var(--spring),background .3s}
+.soc .gl svg{width:46%;height:46%}
+.soc:hover .gl,.soc:focus-visible .gl{transform:translateY(-6px) rotate(-8deg);background:#000}
+.soc:focus-visible .gl{outline:3px solid #fff;outline-offset:3px}
